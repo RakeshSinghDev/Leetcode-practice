@@ -1,0 +1,25 @@
+class Solution {
+public:
+    long long maxProduct(vector<int>& nums) {
+
+        long long first = 0;
+        long long second = 0;
+
+        for (int x : nums) {
+
+            long long val = abs(x);
+
+            if (val >= first) {
+                second = first;
+                first = val;
+            }
+            else if (val > second) {
+                second = val;
+            }
+        }
+
+        long long mul = first * second;
+
+        return mul * 100000LL;
+    }
+};
